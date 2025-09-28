@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway</title>
+    <link rel="stylesheet" href="pay.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="payment">
+            <img src="images/logo.png" alt="Payment Logo" class="payment-logo"> <!-- Added Image -->
+            <h2>Payment Gateway</h2>
+            <div class="form">
+                <form id="paymentForm">
+                    <div class="card space icon-relative">
+                        <label class="label">Card Holder:</label>
+                        <input type="text" class="input" id="cardHolder" placeholder="Name">
+                    </div>
+                    <div class="card space icon-relative">
+                        <label class="label">Card Number:</label>
+                        <input type="text" class="input" id="cardNumber" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="card-grp space">
+                        <div class="card-item icon-relative">
+                            <label class="label">Expiry Date:</label>
+                            <input type="text" class="input" id="expiryDate" placeholder="MM/YY">
+                        </div>
+                        <div class="card-item">
+                            <label class="label">CVC:</label>
+                            <input type="text" class="input" id="cvc" placeholder="123">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Pay</button> <!-- Changed from div to button -->
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById("paymentForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    let cardHolder = document.getElementById("cardHolder").value.trim();
+    let cardNumber = document.getElementById("cardNumber").value.trim();
+    let expiryDate = document.getElementById("expiryDate").value.trim();
+    let cvc = document.getElementById("cvc").value.trim();
+    
+    let errors = [];
+
+    if (cardHolder === "") {
+        errors.push("Card holder name is required.");
+    }
+
+    if (!/^\d{16}$/.test(cardNumber.replace(/\s/g, ""))) {
+        errors.push("Card number must be 16 digits.");
+    }
+
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+        errors.push("Expiry date must be in MM/YY format.");
+    }
+
+    if (!/^\d{3,4}$/.test(cvc)) {
+        errors.push("CVC must be 3 or 4 digits.");
+    }
+
+    if (errors.length > 0) {
+        alert(errors.join("\n"));
+    } else {
+        alert("Payment Successful!");
+    }
+});
+
+    </script>
+</body>
+</html>
